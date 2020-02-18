@@ -40,47 +40,47 @@ Clone the needed repos as follows:
 cd ${PRESSIO_REPOS}
 
 git clone git@github.com:Pressio/pressio.git
-cd pressio; git checkout v0.2.1; cd -
-
 git clone git@github.com:Pressio/pressio-builder.git
-cd pressio-builder; git checkout master; cd -
+git clone git@github.com:Pressio/pressio4py.git
 ```
 
 <!---------------------------------------------------->
 ## 3. Install TPLs
-
-### Eigen and GTest
 Run the following command: 
 
 ```bash
 cd ${PRESSIO_REPOS}/pressio-builder
-./main_tpls.sh -dryrun=no --tpls=eigen,gtest --target-dir=${PRESSIO_BUILDS}
+bash ./main_tpls.sh -dryrun=no -build-mode=Debug -target-dir=${PRESSIO_BUILDS} -tpls=pybind11,eigen
 ```
-This will build/install GTest and install Eigen. Since Eigen is header-only, nothing is built, the installation process is simply a clone of the Eigen headers. This step should create a directory tree as follows: 
+This step should create a directory tree with: 
 ```bash
-${PRESSIO_BUILDS}/gtest/install
-                        build
-                        googletest
+${PRESSIO_BUILDS}/gtest/{install, build}
 ${PRESSIO_BUILDS}/eigen/install
-                        3.3.7.tar.bz2 
-                        eigen-eigen-323c052e1731
+${PRESSIO_BUILDS}/pybind11/{install, build}
 ```
 
 <!---------------------------------------------------->
-## 4. Build tests and unit-tests in `pressio`
-Now that all the TPLs are installed, do the following: 
-```bash
-cd ${PRESSIO_REPOS}/pressio-builder
+## 4. Time to build pressio4py
 
-./main_pressio.sh --dryrun=no --pressio-src=${PRESSIO_REPOS}/pressio \
---target-dir=${PRESSIO_BUILDS} --build-mode=Debug --wipe-existing=no \
---cmake-generator-name=default \
---eigen-path=${PRESSIO_BUILDS}/eigen/install \
---gtest-path=${PRESSIO_BUILDS}/gtest/install
+```bash
+cd ${PRESSIO_BUILDS}
+
+bdirname=pressio4py-build
+rm -rf ${bdirname} && mkdir ${bdirname} && cd ${bdirname}
+cmake -DCMAKE_VERBOSE_MAKEFILE:BOOL=TRUE \
+      -DCMAKE_INSTALL_PREFIX:BOOL=${PRESSIO_BUILDS}/pressio4py-install \
+      -DCMAKE_CXX_COMPILER=${CXX} \
+      -DCMAKE_BUILD_TYPE=Release \
+      \
+      -DEIGEN_INCLUDE_DIR=${PRESSIO_BUILDS}/eigen/install/include/eigen3 \
+      -DPRESSIO_INCLUDE_DIR=${PRESSIO_BUILDS}/pressio/install/include \
+      -DPYBIND11_DIR=${PRESSIO_BUILDS}/pybind11/install/include \
+      -DCMAKE_LIBRARY_OUTPUT_DIRECTORY=${PFX} \
+      ${PRESSIO_REPOS}/pressio4py
+make
+cd ..
 ```
-If successful, you will get: 
-```
-${PRESSIO_BUILDS}/pressio/{install, build}
-```
-Remember that sources are all located under `${PRESSIO_REPOS}` and all builds/installations are under `${PRESSIO_BUILDS}`.
-Also remember that the `pressio` source is in `${PRESSIO_REPOS}/pressio`. 
+You should have dynamic libraries inside `${PRESSIO_BUILDS}/pressio4py-install` that you can load from Python.
+
+<!---------------------------------------------------->
+## 5. Coming soon 
