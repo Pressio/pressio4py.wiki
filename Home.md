@@ -50,7 +50,8 @@ Run the following command:
 
 ```bash
 cd ${PRESSIO_REPOS}/pressio-builder
-bash ./main_tpls.sh -dryrun=no -build-mode=Debug -target-dir=${PRESSIO_BUILDS} -tpls=pybind11,eigen
+bash ./main_tpls.sh -dryrun=no -build-mode=Debug \
+-target-dir=${PRESSIO_BUILDS} -tpls=pybind11,eigen
 ```
 This step should create a directory tree with: 
 ```bash
@@ -74,7 +75,7 @@ cmake -DCMAKE_VERBOSE_MAKEFILE:BOOL=TRUE \
       \
       -DEIGEN_INCLUDE_DIR=${PRESSIO_BUILDS}/eigen/install/include/eigen3 \
       -DPRESSIO_INCLUDE_DIR=${PRESSIO_BUILDS}/pressio/install/include \
-      -DPYBIND11_DIR=${PRESSIO_BUILDS}/pybind11/install/include \
+      -DPYBIND11_DIR=${PRESSIO_BUILDS}/pybind11/install \
       -DCMAKE_LIBRARY_OUTPUT_DIRECTORY=${PFX} \
       ${PRESSIO_REPOS}/pressio4py
 make
