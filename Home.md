@@ -51,7 +51,7 @@ Run the following command:
 ```bash
 cd ${PRESSIO_REPOS}/pressio-builder
 bash ./main_tpls.sh -dryrun=no -build-mode=Debug \
--target-dir=${PRESSIO_BUILDS} -tpls=pybind11,eigen
+     -target-dir=${PRESSIO_BUILDS} -tpls=pybind11,eigen
 ```
 This step should create a directory tree with: 
 ```bash
