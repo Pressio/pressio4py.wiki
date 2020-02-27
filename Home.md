@@ -85,7 +85,7 @@ You should have dynamic libraries inside `${PRESSIO_BUILDS}/pressio4py-install` 
 <!---------------------------------------------------->
 ## 5. Testing 
 
-After building, enter the `pressio4py-build` directory: 
+After building, enter the `pressio4py-build` directory and execute: 
 ```bash
 pytest
 ```
