@@ -5,7 +5,7 @@ In order for the steps below to be successful, you need:
 * C, C++11 compiler (this was tested with GCC9.2.0);
 * CMake >= 3.11.0;
 * Bash >= 3.2.57.
-* Python (min version TBD)
+* Python (min version TBD), with NumPy, SciPy and Pytest
 
 <!---------------------------------------------------->
 ## 1. Prep
@@ -83,4 +83,11 @@ cd ..
 You should have dynamic libraries inside `${PRESSIO_BUILDS}/pressio4py-install` that you can load from Python.
 
 <!---------------------------------------------------->
-## 5. Coming soon 
+## 5. Testing 
+
+After building, enter the `pressio4py-build` directory: 
+```bash
+pytest
+```
+
+
