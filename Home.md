@@ -87,7 +87,7 @@ You should have dynamic libraries inside `${PRESSIO_BUILDS}/pressio4py-install` 
 
 After building, you can do:
 ```bash
-cd ${PRESSIO_BUILDS}/pressio4py-build;
+cd ${PRESSIO_BUILDS}/pressio4py-build
 pytest
 ```
 
