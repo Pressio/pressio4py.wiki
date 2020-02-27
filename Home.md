@@ -77,7 +77,8 @@ cmake -DCMAKE_VERBOSE_MAKEFILE:BOOL=TRUE \
       -DPRESSIO_INCLUDE_DIR=${PRESSIO_BUILDS}/pressio/install/include \
       -DPYBIND11_DIR=${PRESSIO_BUILDS}/pybind11/install \
       ${PRESSIO_REPOS}/pressio4py
-make
+make -j4 
+make install
 cd ..
 ```
 You should have dynamic libraries inside `${PRESSIO_BUILDS}/pressio4py-install` that you can load from Python.
