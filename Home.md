@@ -69,14 +69,13 @@ cd ${PRESSIO_BUILDS}
 bdirname=pressio4py-build
 rm -rf ${bdirname} && mkdir ${bdirname} && cd ${bdirname}
 cmake -DCMAKE_VERBOSE_MAKEFILE:BOOL=TRUE \
-      -DCMAKE_INSTALL_PREFIX:BOOL=${PRESSIO_BUILDS}/pressio4py-install \
+      -DCMAKE_INSTALL_PREFIX=${PRESSIO_BUILDS}/pressio4py-install \
       -DCMAKE_CXX_COMPILER=${CXX} \
       -DCMAKE_BUILD_TYPE=Release \
       \
       -DEIGEN_INCLUDE_DIR=${PRESSIO_BUILDS}/eigen/install/include/eigen3 \
       -DPRESSIO_INCLUDE_DIR=${PRESSIO_BUILDS}/pressio/install/include \
       -DPYBIND11_DIR=${PRESSIO_BUILDS}/pybind11/install \
-      -DCMAKE_LIBRARY_OUTPUT_DIRECTORY=${PFX} \
       ${PRESSIO_REPOS}/pressio4py
 make
 cd ..
