@@ -61,7 +61,19 @@ ${PRESSIO_BUILDS}/pybind11/{install, build}
 ```
 
 <!---------------------------------------------------->
-## 4. Time to build pressio4py
+## 4. Build pressio
+
+```bash
+./main_pressio.sh -dryrun=no \
+  -pressio-src=${PRESSIO_REPOS}/pressio \
+  -target-dir=${PRESSIO_BUILDS} \
+  -cmake-generator-name=default_pybind \
+  -eigen-path=${PRESSIO_BUILDS}/eigen/install \
+  -pybind11-path=${PRESSIO_BUILDS}/pybind11/install
+```
+
+<!---------------------------------------------------->
+## 5. Time to build pressio4py
 
 ```bash
 cd ${PRESSIO_BUILDS}
@@ -84,7 +96,7 @@ cd ..
 You should have dynamic libraries inside `${PRESSIO_BUILDS}/pressio4py-install` that you can load from Python.
 
 <!---------------------------------------------------->
-## 5. Testing 
+## 6. Testing 
 
 After building, you can do:
 ```bash
