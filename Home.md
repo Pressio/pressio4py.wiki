@@ -64,6 +64,7 @@ ${PRESSIO_BUILDS}/pybind11/{install, build}
 ## 4. Build pressio
 
 ```bash
+cd ${PRESSIO_REPOS}/pressio-builder
 ./main_pressio.sh -dryrun=no \
   -pressio-src=${PRESSIO_REPOS}/pressio \
   -target-dir=${PRESSIO_BUILDS} \
