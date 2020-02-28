@@ -42,6 +42,7 @@ cd ${PRESSIO_REPOS}
 git clone git@github.com:Pressio/pressio.git
 git clone git@github.com:Pressio/pressio-builder.git
 git clone git@github.com:Pressio/pressio4py.git
+cd pressio4py; git checkout v0.1.0; cd -
 ```
 
 <!---------------------------------------------------->
