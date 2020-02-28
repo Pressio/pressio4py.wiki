@@ -56,7 +56,6 @@ bash ./main_tpls.sh -dryrun=no -build-mode=Debug \
 ```
 This step should create a directory tree with: 
 ```bash
-${PRESSIO_BUILDS}/gtest/{install, build}
 ${PRESSIO_BUILDS}/eigen/install
 ${PRESSIO_BUILDS}/pybind11/{install, build}
 ```
