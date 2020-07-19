@@ -60,7 +60,7 @@ ${PRESSIO_BUILDS}/pybind11/{install, build}
 ```
 
 <!---------------------------------------------------->
-## 4. Build pressio
+## 4. Install pressio
 
 ```bash
 cd ${PRESSIO_REPOS}/pressio-builder
