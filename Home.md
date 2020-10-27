@@ -58,6 +58,19 @@ This step should create a directory tree with:
 ${PRESSIO_BUILDS}/eigen/install
 ${PRESSIO_BUILDS}/pybind11/{install, build}
 ```
+which looks like the following using `tree`:
+
+```
+├── pressio_builds
+│   ├── eigen
+│   │   ├── eigen-3.3.7
+│   │   ├── eigen-3.3.7.tar.gz
+│   │   └── install
+│   └── pybind11
+│       ├── build
+│       ├── install
+│       └── pybind11
+```
 
 <!---------------------------------------------------->
 ## 4. Install pressio
